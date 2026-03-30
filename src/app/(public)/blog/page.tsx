@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { safeQuery } from "@/lib/safe-db";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Блог — Адвокат",
   description: "Корисні статті з юридичної тематики.",

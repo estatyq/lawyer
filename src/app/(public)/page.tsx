@@ -10,7 +10,10 @@ import DirectionsSection from "@/components/public/directions-section";
 import WonCases from "@/components/public/won-cases";
 import ProcessSection from "@/components/public/process-section";
 import FAQSection from "@/components/public/faq-section";
+
 import CTASection from "@/components/public/cta-section";
+
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [cases, articles, settings] = await Promise.all([

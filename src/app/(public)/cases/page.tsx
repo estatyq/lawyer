@@ -4,6 +4,8 @@ import { safeQuery } from "@/lib/safe-db";
 import { Scale } from "lucide-react";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Судова практика — Адвокат",
   description: "Реальні кейси з нашої юридичної практики.",

@@ -35,7 +35,8 @@ export async function POST(req: NextRequest) {
     await sendTelegramMessage(telegramText);
 
     return NextResponse.json({ success: true, id: lead.id });
-  } catch {
+  } catch (error) {
+    console.error("Lead creation error:", error);
     return NextResponse.json(
       { error: "Помилка сервера" },
       { status: 500 }

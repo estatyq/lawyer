@@ -4,6 +4,8 @@ import { safeQuery } from "@/lib/safe-db";
 import { Briefcase } from "lucide-react";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Послуги — Адвокат",
   description: "Повний спектр юридичних послуг: кримінальне право, цивільне право, сімейне право, господарське право.",

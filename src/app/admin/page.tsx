@@ -3,6 +3,8 @@ import { safeQuery } from "@/lib/safe-db";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, Scale, BookOpen, MessageSquare } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminDashboard() {
   const [servicesCount, casesCount, articlesCount, leadsCount, newLeadsCount] =
     await Promise.all([
