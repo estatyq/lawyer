@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Сайт адвоката — Юридичні послуги
 
-## Getting Started
+Повноцінний сайт юридичних послуг з адмін-панеллю.
 
-First, run the development server:
+## Стек
+
+- **Next.js 16** (App Router) — фронтенд + бекенд
+- **PostgreSQL + Prisma** — база даних + ORM
+- **TailwindCSS + shadcn/ui** — UI
+- **NextAuth.js** — аутентифікація
+- **TipTap** — WYSIWYG редактор
+- **Telegram Bot API** — сповіщення про заявки
+
+## Встановлення
+
+```bash
+# 1. Клонувати проєкт
+cd lawyer-website
+
+# 2. Встановити залежності
+npm install
+
+# 3. Скопіювати .env.example в .env та заповнити значення
+cp .env.example .env
+
+# 4. Згенерувати Prisma клієнт + міграція + seed
+npm run setup
+```
+
+## Змінні оточення (.env)
+
+```
+DATABASE_URL=postgresql://user:password@localhost:5432/lawyer_db
+NEXTAUTH_SECRET=your-secret-key
+NEXTAUTH_URL=http://localhost:3000
+TELEGRAM_BOT_TOKEN=your-bot-token
+TELEGRAM_CHAT_ID=your-chat-id
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=changeme123
+```
+
+## Запуск
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт: http://localhost:3000
+Адмін-панель: http://localhost:3000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Структура
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — публічний сайт (головна, послуги, кейси, блог, ціни, контакти)
+- `/admin` — адмін-панель (дашборд, CRUD послуг/кейсів/статей/сторінок, заявки, меню, налаштування, медіа)
+- `/api` — API маршрути
 
-## Learn More
+## Деплой на сервер
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# 1. Клонувати
+git clone https://github.com/estatyq/lawyer.git
+cd lawyer
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 2. Встановити залежності
+npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 3. Створити та заповнити .env
+cp .env.example .env
+nano .env   # заповнити DATABASE_URL, NEXTAUTH_SECRET, TELEGRAM_*, ADMIN_*
 
-## Deploy on Vercel
+# 4. Налаштувати БД
+npm run setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# 5. Збірка
+npm run build
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 6. Запуск (порт 3000)
+npm start
+
+# Або через PM2:
+pm2 start npm --name lawyer -- start
+```
+
+### Nginx (проксі)
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    client_max_body_size 10M;
+}
+```
+
+## Скрипти
+
+| Команда | Опис |
+|---------|------|
+| `npm run dev` | Запуск dev-сервера |
+| `npm run build` | Збірка для продакшн |
+| `npm start` | Запуск продакшн-сервера |
+| `npm run setup` | Повне налаштування БД + seed |
+| `npm run prisma:generate` | Генерація Prisma клієнта |
+| `npm run prisma:migrate` | Міграція БД |
+| `npm run prisma:seed` | Запуск seed-скрипта |

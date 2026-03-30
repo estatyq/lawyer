@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Page {
+  id             String   @id @default(cuid())
+  title          String
+  slug           String   @unique
+  content        String?  @db.Text
+  seoTitle       String?
+  seoDescription String?
+  status         String   @default("draft") // draft | published
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ServiceCategory {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  services Service[]
+}
+
+model Service {
+  id               String           @id @default(cuid())
+  title            String
+  slug             String           @unique
+  categoryId       String?
+  category         ServiceCategory? @relation(fields: [categoryId], references: [id])
+  shortDescription String?
+  content          String?          @db.Text
+  image            String?
+  price            String?
+  seoTitle         String?
+  seoDescription   String?
+  status           String           @default("draft")
+  order            Int              @default(0)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+}
+
+model CaseCategory {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  cases Case[]
+}
+
+model Case {
+  id         String        @id @default(cuid())
+  title      String
+  slug       String        @unique
+  categoryId String?
+  category   CaseCategory? @relation(fields: [categoryId], references: [id])
+  situation  String?       @db.Text
+  actions    String?       @db.Text
+  result     String?       @db.Text
+  date       DateTime?
+  image      String?
+  status     String        @default("draft")
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+}
+
+model ArticleCategory {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  articles Article[]
+}
+
+model Article {
+  id             String           @id @default(cuid())
+  title          String
+  slug           String           @unique
+  categoryId     String?
+  category       ArticleCategory? @relation(fields: [categoryId], references: [id])
+  content        String?          @db.Text
+  excerpt        String?
+  image          String?
+  seoTitle       String?
+  seoDescription String?
+  status         String           @default("draft")
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model LeadRequest {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  message   String?  @db.Text
+  status    String   @default("new") // new | processing | done
+  source    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MenuItem {
+  id       String     @id @default(cuid())
+  label    String
+  url      String
+  parentId String?
+  parent   MenuItem?  @relation("MenuChildren", fields: [parentId], references: [id])
+  children MenuItem[] @relation("MenuChildren")
+  order    Int        @default(0)
+}
+
+model SiteSettings {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String @db.Text
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mimeType  String?
+  size      Int?
+  createdAt DateTime @default(now())
+}
