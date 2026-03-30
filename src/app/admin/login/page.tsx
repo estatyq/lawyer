@@ -26,17 +26,26 @@ function AdminLoginContent() {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
-    const result = await signIn("credentials", {
-      email,
-      password,
-      redirect: false,
-    });
+    try {
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      });
 
-    if (result?.error) {
-      setError("Невірний email або пароль");
+      if (result?.error) {
+        setError("Невірний email або пароль");
+        setLoading(false);
+      } else if (result?.ok) {
+        router.push(callbackUrl);
+        router.refresh();
+      } else {
+        setError("Помилка авторизації. Перевірте з'єднання з БД.");
+        setLoading(false);
+      }
+    } catch {
+      setError("Помилка з'єднання з сервером");
       setLoading(false);
-    } else {
-      router.push(callbackUrl);
     }
   }
 
