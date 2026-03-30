@@ -40,8 +40,13 @@ async function main() {
 
   // ===== EMPTY SETTINGS (fill via admin panel → Налаштування) =====
   const settingKeys = [
+    // Контакти
     "phone", "email", "address", "telegram", "viber",
     "facebook", "instagram", "logo", "siteName", "siteDescription",
+    // Hero секція (головна)
+    "heroBadge", "heroTitle", "heroAccent", "heroSubtitle", "heroDescription",
+    // Про адвоката
+    "aboutTitle", "aboutContent", "aboutSpecializations",
   ];
 
   for (const key of settingKeys) {

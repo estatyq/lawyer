@@ -9,30 +9,36 @@ export default function HeroSection({ s }: { s: Record<string, string> }) {
       <div className="container mx-auto px-4 py-10 md:py-20 relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
           <div>
-            <FadeIn delay={0} direction="up">
-              <div className="inline-flex items-center gap-2 bg-blue-800/50 border border-blue-700/50 rounded-full px-4 py-1.5 text-sm text-blue-200 mb-5">
-                <Shield className="h-4 w-4" />
-                Адвокат з 2008 року · Свідоцтво №1514
-              </div>
-            </FadeIn>
+            {s.heroBadge && (
+              <FadeIn delay={0} direction="up">
+                <div className="inline-flex items-center gap-2 bg-blue-800/50 border border-blue-700/50 rounded-full px-4 py-1.5 text-sm text-blue-200 mb-5">
+                  <Shield className="h-4 w-4" />
+                  {s.heroBadge}
+                </div>
+              </FadeIn>
+            )}
 
             <FadeIn delay={100} direction="up">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4">
-                Жупинський Микола <span className="text-blue-400">Андрійович</span>
+                {s.heroTitle || "Адвокат"} {s.heroAccent && <span className="text-blue-400">{s.heroAccent}</span>}
               </h1>
             </FadeIn>
 
-            <FadeIn delay={200} direction="up">
-              <p className="text-lg sm:text-xl md:text-2xl text-white font-semibold mb-3 leading-snug">
-                Професійний захист прав у суді та адвокатський супровід справ
-              </p>
-            </FadeIn>
+            {s.heroSubtitle && (
+              <FadeIn delay={200} direction="up">
+                <p className="text-lg sm:text-xl md:text-2xl text-white font-semibold mb-3 leading-snug">
+                  {s.heroSubtitle}
+                </p>
+              </FadeIn>
+            )}
 
-            <FadeIn delay={300} direction="up">
-              <p className="text-blue-300 mb-6 max-w-lg text-sm sm:text-base leading-relaxed">
-                Військові спори, цивільні справи, кримінальний захист. Адвокат Харків — представництво у судах усіх інстанцій.
-              </p>
-            </FadeIn>
+            {s.heroDescription && (
+              <FadeIn delay={300} direction="up">
+                <p className="text-blue-300 mb-6 max-w-lg text-sm sm:text-base leading-relaxed">
+                  {s.heroDescription}
+                </p>
+              </FadeIn>
+            )}
 
             <FadeIn delay={400} direction="up">
               <div className="flex flex-wrap gap-3 mb-5">
