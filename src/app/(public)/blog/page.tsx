@@ -23,7 +23,7 @@ export default async function BlogPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {articles.map((a) => (
-            <Link key={a.id} href={`/blog/${a.slug}`} className="group rounded-xl border overflow-hidden hover:shadow-lg transition-all">
+            <Link key={a.id} href={`/blog/${a.slug}`} className="group card-vizitka overflow-hidden">
               {a.image && <img src={a.image} alt={a.title} className="w-full h-48 object-cover" />}
               <div className="p-6">
                 <h2 className="font-semibold text-lg mb-2 group-hover:text-blue-700 transition-colors">{a.title}</h2>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { FadeIn } from "@/components/public/animate";
 
 const faqs = [
   {
@@ -36,22 +37,28 @@ export default function FAQSection() {
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4 max-w-3xl">
-        <h2 className="text-3xl font-bold text-center mb-3">Часті запитання</h2>
-        <p className="text-gray-500 text-center mb-10">Відповіді на найпоширеніші питання клієнтів</p>
+        <FadeIn direction="up">
+          <h2 className="text-3xl font-bold text-center mb-3">Часті запитання</h2>
+          <p className="text-gray-500 text-center mb-10">Відповіді на найпоширеніші питання клієнтів</p>
+        </FadeIn>
         <div className="space-y-3">
           {faqs.map((faq, i) => (
-            <div key={i} className="bg-white rounded-xl border overflow-hidden">
-              <button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
-              >
-                <span className="font-semibold text-gray-900 pr-4">{faq.q}</span>
-                <ChevronDown className={`h-5 w-5 text-gray-400 flex-shrink-0 transition-transform duration-200 ${openIndex === i ? "rotate-180" : ""}`} />
-              </button>
-              {openIndex === i && (
-                <div className="px-5 pb-5 text-gray-600 leading-relaxed">{faq.a}</div>
-              )}
-            </div>
+            <FadeIn key={i} delay={i * 60} direction="up">
+              <div className="card-vizitka overflow-hidden">
+                <button
+                  onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                  className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50/50 transition-colors"
+                >
+                  <span className="font-semibold text-gray-900 pr-4">{faq.q}</span>
+                  <ChevronDown className={`h-5 w-5 text-gray-400 flex-shrink-0 transition-transform duration-300 ${openIndex === i ? "rotate-180" : ""}`} />
+                </button>
+                <div className={`accordion-content ${openIndex === i ? "open" : ""}`}>
+                  <div>
+                    <div className="px-5 pb-5 text-gray-600 leading-relaxed">{faq.a}</div>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
           ))}
         </div>
       </div>

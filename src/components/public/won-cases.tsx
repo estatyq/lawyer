@@ -1,5 +1,6 @@
 import { CheckCircle } from "lucide-react";
 import Link from "next/link";
+import { FadeIn } from "@/components/public/animate";
 
 const wins = [
   {
@@ -43,35 +44,41 @@ export default function WonCases({ hasDbCases }: { hasDbCases: boolean }) {
   return (
     <section className="py-16 bg-slate-900 text-white">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <span className="inline-block bg-green-500/20 text-green-400 text-sm font-semibold px-4 py-1 rounded-full mb-4">
-            Реальні результати
-          </span>
-          <h2 className="text-3xl font-bold mb-3">Виграні справи</h2>
-          <p className="text-gray-400 max-w-xl mx-auto">Кожен кейс — це реальна допомога людині у складній ситуації</p>
-        </div>
+        <FadeIn direction="up">
+          <div className="text-center mb-12">
+            <span className="inline-block bg-green-500/20 text-green-400 text-sm font-semibold px-4 py-1 rounded-full mb-4">
+              Реальні результати
+            </span>
+            <h2 className="text-3xl font-bold mb-3">Виграні справи</h2>
+            <p className="text-gray-400 max-w-xl mx-auto">Кожен кейс — це реальна допомога людині у складній ситуації</p>
+          </div>
+        </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {wins.map((w, i) => (
-            <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-colors">
-              <div className="flex items-center justify-between mb-3">
-                <span className="inline-block bg-blue-500/20 text-blue-300 text-xs font-medium px-2.5 py-1 rounded-full">
-                  {w.tag}
-                </span>
-                <span className="text-xs text-gray-500">{w.year}</span>
+            <FadeIn key={i} delay={i * 100} direction="up">
+              <div className="card-vizitka-dark p-6 h-full">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-block bg-blue-500/20 text-blue-300 text-xs font-medium px-2.5 py-1 rounded-full">
+                    {w.tag}
+                  </span>
+                  <span className="text-xs text-gray-500">{w.year}</span>
+                </div>
+                <div className="flex items-start gap-3 mb-2">
+                  <CheckCircle className="h-5 w-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <h3 className="font-bold text-lg">{w.result}</h3>
+                </div>
+                <p className="text-green-300 font-semibold text-sm mb-1">{w.outcome}</p>
+                <p className="text-gray-400 text-sm">{w.desc}</p>
               </div>
-              <div className="flex items-start gap-3 mb-2">
-                <CheckCircle className="h-5 w-5 text-green-400 flex-shrink-0 mt-0.5" />
-                <h3 className="font-bold text-lg">{w.result}</h3>
-              </div>
-              <p className="text-green-300 font-semibold text-sm mb-1">{w.outcome}</p>
-              <p className="text-gray-400 text-sm">{w.desc}</p>
-            </div>
+            </FadeIn>
           ))}
         </div>
         {hasDbCases && (
-          <div className="text-center mt-8">
-            <Link href="/cases" className="text-blue-400 font-medium hover:underline">Всі кейси →</Link>
-          </div>
+          <FadeIn delay={600} direction="up">
+            <div className="text-center mt-8">
+              <Link href="/cases" className="inline-flex items-center gap-1 text-blue-400 font-medium hover:text-blue-300 transition-colors">Всі кейси →</Link>
+            </div>
+          </FadeIn>
         )}
       </div>
     </section>

@@ -24,7 +24,7 @@ export default async function CasesPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cases.map((c) => (
-            <Link key={c.id} href={`/cases/${c.slug}`} className="group rounded-xl border p-6 hover:shadow-lg transition-all">
+            <Link key={c.id} href={`/cases/${c.slug}`} className="group card-vizitka p-6">
               <Scale className="h-6 w-6 text-green-600 mb-3" />
               <h2 className="font-semibold mb-2 group-hover:text-blue-700">{c.title}</h2>
               {c.category && <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">{c.category.name}</span>}

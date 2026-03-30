@@ -126,5 +126,45 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
+}
+
+/* Vizitka card base */
+.card-vizitka {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(0,0,0,.06);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  transition: transform 300ms cubic-bezier(.16,1,.3,1), box-shadow 300ms cubic-bezier(.16,1,.3,1);
+}
+.card-vizitka:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.08);
+}
+
+/* Dark card variant */
+.card-vizitka-dark {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+  transition: transform 300ms cubic-bezier(.16,1,.3,1), box-shadow 300ms cubic-bezier(.16,1,.3,1), background 300ms;
+}
+.card-vizitka-dark:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,.08);
+  box-shadow: 0 12px 32px rgba(0,0,0,.2);
+}
+
+/* Smooth accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 350ms cubic-bezier(.16,1,.3,1);
+}
+.accordion-content.open {
+  grid-template-rows: 1fr;
+}
+.accordion-content > div {
+  overflow: hidden;
 }

@@ -25,7 +25,7 @@ export default async function PricesPage() {
 
       <div className="space-y-4">
         {services.map((service) => (
-          <div key={service.id} className="flex items-center justify-between rounded-xl border p-6 hover:shadow-sm transition-shadow">
+          <div key={service.id} className="flex items-center justify-between card-vizitka p-6">
             <div>
               <Link href={`/services/${service.slug}`} className="font-semibold text-lg hover:text-blue-700 transition-colors">
                 {service.title}
