@@ -50,7 +50,8 @@ export default function AdminLeadsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">Заявки</h1>
+      <h1 className="text-2xl font-bold mb-2">Заявки</h1>
+      <p className="text-sm text-gray-500 mb-6">Заявки від клієнтів з форм на сайті. Змінюйте статус: Нова → В обробці → Оброблена. Також приходять у Telegram (якщо налаштовано).</p>
       <Card>
         <CardHeader><CardTitle>Список заявок</CardTitle></CardHeader>
         <CardContent>

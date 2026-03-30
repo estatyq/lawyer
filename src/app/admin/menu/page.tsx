@@ -82,7 +82,8 @@ export default function AdminMenuPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">Управління меню</h1>
+      <h1 className="text-2xl font-bold mb-2">Управління меню</h1>
+      <p className="text-sm text-gray-500 mb-6">Пункти навігації у шапці сайту. <strong>Назва</strong> — текст посилання, <strong>URL</strong> — куди веде (наприклад <code>/services</code>, <code>/about</code>, <code>/contacts</code>). Порядок змінюється стрілками ▲▼.</p>
       <Card>
         <CardHeader><CardTitle>Пункти меню</CardTitle></CardHeader>
         <CardContent className="space-y-4">

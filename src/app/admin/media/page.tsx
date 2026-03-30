@@ -58,7 +58,10 @@ export default function AdminMediaPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Медіа-бібліотека</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Медіа-бібліотека</h1>
+          <p className="text-sm text-gray-500 mt-1">Завантажуйте зображення, потім скопіюйте URL (іконка 📋 при наведенні) і вставте його в поле &laquo;URL зображення&raquo; при редагуванні послуги, кейса або статті.</p>
+        </div>
         <div>
           <input ref={fileRef} type="file" className="hidden" onChange={handleUpload} accept="image/*,.pdf,.doc,.docx" />
           <Button onClick={() => fileRef.current?.click()} disabled={uploading}>

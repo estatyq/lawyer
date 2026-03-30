@@ -114,7 +114,8 @@ function CategoryList({ type, label }: { type: string; label: string }) {
 export default function AdminCategoriesPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">Категорії</h1>
+      <h1 className="text-2xl font-bold mb-2">Категорії</h1>
+      <p className="text-sm text-gray-500 mb-6">Групування послуг, кейсів та статей. Спочатку створіть категорії тут, потім обирайте їх при створенні послуги/кейса/статті.</p>
       <Card>
         <CardContent className="pt-6">
           <Tabs defaultValue="services">

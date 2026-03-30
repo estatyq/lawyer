@@ -33,7 +33,10 @@ export default function AdminArticlesPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Статті</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Статті</h1>
+          <p className="text-sm text-gray-500 mt-1">Блог-статті для SEO та клієнтів. Відображаються на сторінці &laquo;Блог&raquo;. Статус &laquo;Опубліковано&raquo; — видно на сайті.</p>
+        </div>
         <Link href="/admin/articles/new"><Button><Plus className="h-4 w-4 mr-2" />Додати статтю</Button></Link>
       </div>
       <Card>

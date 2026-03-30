@@ -40,7 +40,10 @@ export default function AdminServicesPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Послуги</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Послуги</h1>
+          <p className="text-sm text-gray-500 mt-1">Юридичні послуги з цінами. Відображаються на сторінках &laquo;Послуги&raquo; та &laquo;Ціни&raquo;. Щоб послуга з&apos;явилась на сайті — змініть статус на &laquo;Опубліковано&raquo;.</p>
+        </div>
         <Link href="/admin/services/new">
           <Button>
             <Plus className="h-4 w-4 mr-2" />

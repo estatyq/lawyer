@@ -40,7 +40,10 @@ export default function AdminCasesPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Кейси (Практика)</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Кейси (Практика)</h1>
+          <p className="text-sm text-gray-500 mt-1">Реальні справи: ситуація → ваші дії → результат. Відображаються на сторінці &laquo;Практика&raquo;. Статус &laquo;Опубліковано&raquo; — видно на сайті.</p>
+        </div>
         <Link href="/admin/cases/new">
           <Button><Plus className="h-4 w-4 mr-2" />Додати кейс</Button>
         </Link>

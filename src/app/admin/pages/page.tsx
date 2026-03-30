@@ -27,7 +27,10 @@ export default function AdminPagesPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Сторінки</h1>
+        <div>
+          <h1 className="text-2xl font-bold">Сторінки</h1>
+          <p className="text-sm text-gray-500 mt-1">Довільні сторінки з текстом (наприклад &laquo;Політика конфіденційності&raquo;, &laquo;Умови надання послуг&raquo;). Це НЕ пункти меню — меню керується окремо в розділі &laquo;Меню&raquo;.</p>
+        </div>
         <Link href="/admin/pages/new"><Button><Plus className="h-4 w-4 mr-2" />Додати сторінку</Button></Link>
       </div>
       <Card>
