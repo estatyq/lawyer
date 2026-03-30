@@ -38,25 +38,40 @@ async function main() {
     console.log(`Admin user already exists: ${email}`);
   }
 
-  // ===== EMPTY SETTINGS (fill via admin panel → Налаштування) =====
-  const settingKeys = [
+  // ===== DEFAULT SETTINGS (editable in admin → Налаштування) =====
+  const defaults: Record<string, string> = {
     // Контакти
-    "phone", "email", "address", "telegram", "viber",
-    "facebook", "instagram", "logo", "siteName", "siteDescription",
+    phone: "+380 (XX) XXX-XX-XX",
+    email: "advokat@example.com",
+    address: "м. Харків, вул. Матюшенка, 3, оф. 124",
+    telegram: "tg://resolve?domain=zhupynskyi_advokat",
+    viber: "",
+    facebook: "",
+    instagram: "",
+    logo: "",
+    // Загальні
+    siteName: "Адвокат Жупинський М.А.",
+    siteDescription: "Професійний захист ваших прав — адвокат у Харкові з 2008 року",
     // Hero секція (головна)
-    "heroBadge", "heroTitle", "heroAccent", "heroSubtitle", "heroDescription",
+    heroBadge: "Адвокат з 2008 року · Свідоцтво №1514",
+    heroTitle: "Жупинський Микола",
+    heroAccent: "Андрійович",
+    heroSubtitle: "Професійний захист прав у суді та адвокатський супровід справ",
+    heroDescription: "Військові спори, цивільні справи, кримінальний захист. Адвокат Харків — представництво у судах усіх інстанцій.",
     // Про адвоката
-    "aboutTitle", "aboutContent", "aboutSpecializations",
-  ];
+    aboutTitle: "Жупинський Микола Андрійович",
+    aboutContent: "<p>Адвокат з 2008 року, свідоцтво про право на заняття адвокатською діяльністю №1514, видане Харківською обласною кваліфікаційно-дисциплінарною комісією адвокатури.</p><p>Спеціалізуюсь на кримінальному захисті, цивільних та сімейних справах, військовому праві та господарських спорах. Представляю інтереси клієнтів у судах усіх інстанцій по всій Україні.</p><p>Кожна справа — це індивідуальна стратегія, побудована на глибокому аналізі ситуації та багаторічному досвіді судової практики. Моя мета — досягти найкращого результату для клієнта законними методами.</p>",
+    aboutSpecializations: "Кримінальне право та процес\nЦивільне право та процес\nСімейне право\nВійськове право\nГосподарське право\nАдміністративне право\nЗемельне та спадкове право\nВиконавче провадження",
+  };
 
-  for (const key of settingKeys) {
+  for (const [key, value] of Object.entries(defaults)) {
     await prisma.siteSettings.upsert({
       where: { key },
       update: {},
-      create: { key, value: "" },
+      create: { key, value },
     });
   }
-  console.log("Empty settings created — fill them in admin panel.");
+  console.log("Default settings seeded — edit them in admin panel → Налаштування.");
 
   // ===== DEFAULT MENU =====
   const menuItems = [
