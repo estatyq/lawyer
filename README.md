@@ -104,6 +104,32 @@ server {
 }
 ```
 
+## Деплой на Netlify
+
+1. Пушимо репозиторій на GitHub.
+2. У Netlify → **Add new site → Import from Git** вибираємо цей репо.
+3. Build налаштування підхопляться з `netlify.toml` автоматично:
+   - Build command: `npm run build`
+   - Publish directory: `.next`
+   - Plugin: `@netlify/plugin-nextjs`
+4. У **Site settings → Environment variables** додати:
+   - `DATABASE_URL` — зовнішня Postgres (Neon / Supabase / Railway)
+   - `NEXTAUTH_SECRET` — `openssl rand -base64 32`
+   - `NEXTAUTH_URL` — фінальний URL сайту
+   - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`
+5. Один раз виконати локально проти продакшн-БД, щоб створити схему й адміна:
+   ```bash
+   DATABASE_URL="<prod-db-url>" npm run setup
+   ```
+
+### Відомі обмеження serverless на Netlify
+
+- `/api/upload` пише у `public/uploads` — у serverless файлова система read-only.
+  Треба перенести на **Netlify Blobs**, **S3** або **Cloudinary**.
+- Rate-limit у `/api/leads` тримається в пам'яті — не переживе холодних стартів.
+  Для надійного rate-limit — Upstash Redis / Netlify Blobs.
+
 ## Скрипти
 
 | Команда | Опис |
